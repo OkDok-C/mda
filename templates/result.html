@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>薪資結算資訊 UI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="card" id="result-card">
+      <header class="card-header">
+        <h1>薪資結算資訊 UI</h1>
+      </header>
+
+      <div class="card-body">
+        <div class="form-row">
+          <label for="res-name">員工姓名</label>
+          <input type="text" id="res-name" name="員工姓名" readonly />
+        </div>
+
+        <div class="form-row">
+          <label for="res-gross">應發總額</label>
+          <input type="text" id="res-gross" name="應發總額" readonly />
+        </div>
+
+        <div class="form-row">
+          <label for="res-fund">扣除基金金額</label>
+          <input type="text" id="res-fund" name="扣除基金金額" readonly />
+        </div>
+
+        <div class="form-row">
+          <label for="res-net">實發薪資</label>
+          <input type="text" id="res-net" name="實發薪資" readonly />
+        </div>
+
+        <div class="button-group single">
+          <button type="button" id="btn-back" class="btn btn-primary btn-wide">
+            返回
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/api.js"></script>
+</body>
+</html>

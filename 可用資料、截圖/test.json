@@ -1,0 +1,80 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "mda",
+    "collectionId": "b1abc612-2c91-4bbe-aa5e-066bc96308a4",
+    "dateExported": "2026-12-08T15:34:15.141Z",
+    "version": "1.4",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "e2dff40d-eee6-44e9-8f5b-cfebebc23c9e",
+            "colId": "b1abc612-2c91-4bbe-aa5e-066bc96308a4",
+            "containerId": "",
+            "name": "http://127.0.0.1:5000/api/employees",
+            "url": "http://127.0.0.1:5000/api/employees",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-12-08T15:31:31.430Z",
+            "modified": "2026-12-08T15:31:31.430Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"employee_id\": \"E00001\",",
+                    "  \"name\": \"吳仁和\",",
+                    "  \"salary_type\": \"月薪\",",
+                    "  \"grade\": 2",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "45bf47d6-1249-4387-9299-062f14aa8add",
+            "colId": "b1abc612-2c91-4bbe-aa5e-066bc96308a4",
+            "containerId": "",
+            "name": "calculate",
+            "url": "http://127.0.0.1:5000/api/salaries/calculate",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-08T15:32:52.430Z",
+            "modified": "2026-12-08T15:32:52.430Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"employee_id\": \"E00001\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "be0ed10a-98a0-4400-a37d-3edc89c50f08",
+            "colId": "b1abc612-2c91-4bbe-aa5e-066bc96308a4",
+            "containerId": "",
+            "name": "wrong",
+            "url": "http://127.0.0.1:5000/api/employees",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-12-08T15:33:17.413Z",
+            "modified": "2026-12-08T15:33:17.413Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"employee_id\": \"A001\",",
+                    "  \"name\": \"\",",
+                    "  \"salary_type\": \"月薪\",",
+                    "  \"grade\": 2",
+                    "}"
+                ],
+                "form": []
+            }
+        }
+    ],
+    "ref": "hChbQDIJAY3vZmteZNKswOH0dRbmEM3q2C3dvcxPZ6PrfF_y3SyyaSOHzgx7EKo1l7RpCF7XGhoTvHrMWN5CjQ"
+}
