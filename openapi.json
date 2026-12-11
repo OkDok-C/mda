@@ -1,0 +1,190 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "薪資計算系統 API (Payroll Calculation System)",
+    "version": "1.0.0",
+    "description": "MDA 轉換實作之薪資計算系統後端 RESTful API 規格"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:5000",
+      "description": "本機 Flask 開發伺服器"
+    }
+  ],
+  "paths": {
+    "/api/employees": {
+      "post": {
+        "summary": "驗證並暫存員工資料",
+        "description": "檢核員工編號、姓名、薪資類型與職級/工時格式，合法則寫入 employees 與 payroll_profiles 資料表。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmployeeInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "資料輸入成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployeeSuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "輸入欄位格式或數值範圍驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/salaries/calculate": {
+      "post": {
+        "summary": "計算員工薪資與基金扣除",
+        "description": "依員工薪資類型計算月薪（查職級表並扣除 0.5% 基金）或時薪（工時 × 196，基金為 0），產生 YYYYMM0001 單號寫入 salary_settlements。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SalaryCalculateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "薪資計算完成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalarySuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "計薪參數異常",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "查無該員工編號資料",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EmployeeInput": {
+        "type": "object",
+        "required": ["employee_id", "name", "salary_type"],
+        "properties": {
+          "employee_id": {
+            "type": "string",
+            "pattern": "^E(0000[1-9]|000[1-9]\\d|00[1-9]\\d{2}|0[1-9]\\d{3}|[1-9]\\d{4})$",
+            "example": "E00001"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "example": "甄帥氣"
+          },
+          "salary_type": {
+            "type": "string",
+            "enum": ["月薪", "時薪"],
+            "example": "月薪"
+          },
+          "grade": {
+            "type": "integer",
+            "enum": [1, 2, 3],
+            "nullable": true,
+            "example": 2
+          },
+          "work_hours": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 999,
+            "default": 0,
+            "example": 0
+          },
+          "hourly_rate": {
+            "type": "integer",
+            "default": 196,
+            "example": 0
+          }
+        }
+      },
+      "EmployeeSuccessResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "success" },
+          "message": { "type": "string", "example": "資料輸入成功" },
+          "data": { "$ref": "#/components/schemas/EmployeeInput" }
+        }
+      },
+      "SalaryCalculateRequest": {
+        "type": "object",
+        "required": ["employee_id"],
+        "properties": {
+          "employee_id": { "type": "string", "example": "E00001" }
+        }
+      },
+      "SalarySuccessResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "success" },
+          "message": { "type": "string", "example": "薪資計算完成" },
+          "data": {
+            "type": "object",
+            "properties": {
+              "payroll_no": { "type": "string", "example": "2026120001" },
+              "employee_id": { "type": "string", "example": "E00001" },
+              "name": { "type": "string", "example": "甄帥氣" },
+              "salary_type": { "type": "string", "example": "月薪" },
+              "settlement_month": { "type": "string", "example": "2026/12" },
+              "base_salary": { "type": "integer", "example": 40000 },
+              "work_hours": { "type": "integer", "example": 0 },
+              "gross_salary": { "type": "integer", "example": 40000 },
+              "fund_deduction": { "type": "integer", "example": 200 },
+              "net_salary": { "type": "integer", "example": 39800 }
+            }
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "error" },
+          "message": { "type": "string", "example": "員工編號格式錯誤，須為 E00001～E99999" }
+        }
+      }
+    }
+  }
+}

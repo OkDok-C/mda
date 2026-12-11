@@ -12,7 +12,7 @@ with app.app_context():
     # 寫入預設薪資級距（若尚未存在）
     default_grades = [
         SalaryGrade(grade=1, base_salary=30000),
-        SalaryGrade(grade=2, base_salary=40000),  # 對應報告範例：吳仁和 40,000
+        SalaryGrade(grade=2, base_salary=40000), 
         SalaryGrade(grade=3, base_salary=50000),
     ]
     for g in default_grades:

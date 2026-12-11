@@ -1,4 +1,6 @@
 from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import event
+from sqlalchemy.engine import Engine
 
 db = SQLAlchemy()
 
@@ -46,3 +48,11 @@ class SalarySettlement(db.Model):
     gross_salary = db.Column(db.Integer, nullable=False)                                # 應發總額
     fund_deduction = db.Column(db.Integer, nullable=False)                              # /扣除基金金額
     net_salary = db.Column(db.Integer, nullable=False)                                  # /實發薪資
+    from sqlalchemy import event
+from sqlalchemy.engine import Engine
+
+@event.listens_for(Engine, "connect")
+def set_sqlite_pragma(dbapi_connection, connection_record):
+    cursor = dbapi_connection.cursor()
+    cursor.execute("PRAGMA foreign_keys=ON")
+    cursor.close()
